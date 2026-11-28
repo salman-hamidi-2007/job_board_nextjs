@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# InternMatch Frontend
 
-## Getting Started
+فرانت‌اند پلتفرم InternMatch — کاریابی، کارآموزی و تطبیق هوشمند میان کارجویان، کارفرمایان و سازمان‌ها.
 
-First, run the development server:
+## تکنولوژی‌ها
+
+- Next.js 16 (App Router) + React 19 + TypeScript Strict
+- Tailwind CSS v4
+- TanStack Query, Axios, Zod, Zustand
+- next-themes, Sonner, date-fns
+
+## پیش‌نیازها
+
+- Node.js 20+ (تست‌شده با Node 26)
+- npm
+- Backend InternMatch روی `http://127.0.0.1:8000` برای یکپارچه‌سازی API
+
+## نصب
+
+```bash
+npm install
+cp .env.example .env.local
+```
+
+## اجرا
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+اپ روی [http://localhost:3000](http://localhost:3000) در دسترس است.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+نگاه کنید به [docs/ENVIRONMENT_VARIABLES.md](docs/ENVIRONMENT_VARIABLES.md) و `.env.example`.
 
-## Learn More
+حداقل:
 
-To learn more about Next.js, take a look at the following resources:
+```env
+NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:8000
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## دستورات کیفیت
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run typecheck
+npm run lint
+npm run format:check
+npm run build
+npm run check
+```
 
-## Deploy on Vercel
+## ساختار
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+جزئیات در [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+خلاصه:
+
+- `src/app` — Route Groups عمومی، احراز هویت، داشبورد
+- `src/features` — منطق دامنه
+- `src/lib/api` — HTTP client و مدیریت خطا/توکن
+- `docs/` — معماری و استانداردها
+- `help-api/` — مستندات handoff بک‌اند (مرجع)
+
+## مستندات
+
+- [FRONTEND_ARCHITECTURE.md](docs/FRONTEND_ARCHITECTURE.md)
+- [API_INTEGRATION.md](docs/API_INTEGRATION.md)
+- [AUTHENTICATION.md](docs/AUTHENTICATION.md)
+- [DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md)
+- [DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md)
+
+## وضعیت توسعه
+
+- Phase 1 — Foundation: انجام شد
+- Phase 2 — Design System: انجام شد
+- Phase 3 — Public website (Home / Opportunities / Companies / SEO): انجام شد
+- Phase 4 — Authentication UI + session restore: انجام شد
+- Phase 5 — Intern dashboard: انجام شد
+- Phase 6 — Employer dashboard: انجام شد
+- Phase 7 — Organization management: انجام شد
+- Phase 8 — Super Admin: انجام شد
+- Phase 9 — Integration hardening vs OpenAPI: انجام شد
+- Phase 10 — QA, E2E, performance, security review: انجام شد
+- Sync قرارداد بک‌اند (CSRF/HttpOnly، 2FA، pagination، companies، settings، reports/resume): انجام شد
+
+تست‌ها: `npm run test` · E2E: `npm run test:e2e` · گیت: `npm run check`
+
+پیش‌نمایش کامپوننت‌ها: `/design-system`
+
+## مشارکت
+
+1. Conventional Commits
+2. قبل از PR: `npm run check` و `npm run build`
+3. فرضیات API را فقط از OpenAPI زنده بگیر

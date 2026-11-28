@@ -1,26 +1,215 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
 
 :root {
+  /* Shop Market–inspired design tokens (extracted from landing.html) */
+  --radius: 0.625rem; /* ~10px */
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #002874;
+  --primary-foreground: #ffffff;
+  --primary-dark: #4c6fb6;
+  --secondary: #e8edf6;
+  --secondary-foreground: #0f172a;
+  --muted: #f8fafc;
+  --muted-foreground: #475569;
+  --accent: #e8edf6;
+  --accent-foreground: #002874;
+  --destructive: #dc2626;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #002874;
+  --navy: #002874;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #dc2626;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --theme-light: #e8edf6;
+  --nav-bg: rgb(255 255 255 / 0.85);
+  --shadow-sm: 0 1px 3px rgb(0 40 116 / 0.04);
+  --shadow-md: 0 8px 24px rgb(0 40 116 / 0.08);
+  --shadow-card: 0 1px 3px rgb(0 40 116 / 0.04);
+  --shadow-card-hover: 0 20px 50px rgb(0 40 116 / 0.08);
+  --chart-1: #002874;
+  --chart-2: #22c55e;
+  --chart-3: #f59e0b;
+  --chart-4: #4c6fb6;
+  --chart-5: #94a3b8;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #002874;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e8edf6;
+  --sidebar-accent-foreground: #002874;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #002874;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #f1f5f9;
+  --card: #111111;
+  --card-foreground: #f1f5f9;
+  --popover: #111111;
+  --popover-foreground: #f1f5f9;
+  --primary: #4c6fb6;
+  --primary-foreground: #0a0a0a;
+  --primary-dark: #3b82f6;
+  --secondary: #1e293b;
+  --secondary-foreground: #f1f5f9;
+  --muted: #111111;
+  --muted-foreground: #cbd5e1;
+  --accent: #1e293b;
+  --accent-foreground: #f1f5f9;
+  --destructive: #f87171;
+  --border: #1e293b;
+  --input: #1e293b;
+  --ring: #4c6fb6;
+  --navy: #4c6fb6;
+  --success: #22c55e;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --surface: #111111;
+  --surface-alt: #111111;
+  --theme-light: #1e293b;
+  --nav-bg: rgb(10 10 10 / 0.85);
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.3);
+  --shadow-md: 0 12px 32px rgb(0 0 0 / 0.45);
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 0.3);
+  --shadow-card-hover: 0 20px 50px rgb(76 111 182 / 0.12);
+  --chart-1: #4c6fb6;
+  --chart-2: #22c55e;
+  --chart-3: #fbbf24;
+  --chart-4: #3b82f6;
+  --chart-5: #64748b;
+  --sidebar: #111111;
+  --sidebar-foreground: #f1f5f9;
+  --sidebar-primary: #4c6fb6;
+  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-accent: #1e293b;
+  --sidebar-accent-foreground: #f1f5f9;
+  --sidebar-border: #1e293b;
+  --sidebar-ring: #4c6fb6;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-dark: var(--primary-dark);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-navy: var(--navy);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-theme-light: var(--theme-light);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: var(--font-vazirmatn), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-latin: var(--font-inter);
+  --font-heading: var(--font-vazirmatn), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-card: var(--shadow-card);
+  --shadow-card-hover: var(--shadow-card-hover);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    line-height: 1.7;
+    text-rendering: optimizeLegibility;
+    transition:
+      background-color 0.35s ease,
+      color 0.35s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-heading {
+    letter-spacing: -0.01em;
+  }
+
+  .dir-ltr,
+  code,
+  kbd,
+  samp,
+  [data-ltr="true"] {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-card-hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .bg-nav {
+    background-color: var(--nav-bg);
+  }
+
+  .hero-wash {
+    background: linear-gradient(180deg, var(--theme-light), var(--background));
+  }
 }
